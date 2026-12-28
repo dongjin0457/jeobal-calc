@@ -1,0 +1,15 @@
+!!brut.androlib.meta.ApkInfo
+apkFileName: jeobal.apk
+isFrameworkApk: false
+packageInfo:
+  forcedPackageId: '127'
+sdkInfo:
+  minSdkVersion: '21'
+  targetSdkVersion: '34'
+usesFramework:
+  ids:
+  - 1
+version: 2.12.0
+versionInfo:
+  versionCode: '5'
+  versionName: '2.1'
