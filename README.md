@@ -20,7 +20,9 @@
 
 설치 없이 브라우저에서 바로 쓸 수 있습니다.
 
-**[🌐 웹에서 열기](https://dongjin0457.github.io/jeobal-calc/)**
+**[🌐 웹에서 열기](https://claude.ai/artifact/McXB2t5Vq92jRRUNUTAgnT)**
+
+저장소의 GitHub Pages를 켜면 [dongjin0457.github.io/jeobal-calc](https://dongjin0457.github.io/jeobal-calc/) 주소로도 열립니다.
 
 아이폰은 **사파리로 연 다음 → 공유 버튼 → 홈 화면에 추가**를 하면 앱처럼 전체화면으로 열리고 아이콘도 생깁니다. (크롬으로 하면 전체화면이 안 됩니다.)
 
