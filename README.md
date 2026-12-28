@@ -12,7 +12,7 @@
 
 ### 안드로이드
 
-**[📥 APK 다운로드](download/jeobal-calc-2.1.apk)** — 107KB, 안드로이드 5.0 이상
+**[📥 APK 다운로드](download/jeobal-calc-2.1.1.apk)** — 107KB, 안드로이드 5.0 이상
 
 위 링크를 누르면 파일 페이지가 열립니다. 거기서 **Download** 버튼(또는 우측 상단 ⋯ → Download)을 눌러 받으세요.
 
@@ -70,17 +70,17 @@
 받은 APK가 이 저장소에 올라온 파일과 동일한지 확인하고 싶다면, SHA-256 값을 비교하세요.
 
 ```
-ee471d9184c791a26fe60b90f7576aac6fae2f771e5c4733b1f008046a5c57be
+7ddfd5364f707ccbe1b0bb971b4b4b124945c452afb4e6a31fca925ec94c3bc3
 ```
 
 PC에서 확인하는 방법입니다.
 
 ```bash
 # Windows (PowerShell)
-Get-FileHash jeobal-calc-2.1.apk -Algorithm SHA256
+Get-FileHash jeobal-calc-2.1.1.apk -Algorithm SHA256
 
 # macOS / Linux
-shasum -a 256 jeobal-calc-2.1.apk
+shasum -a 256 jeobal-calc-2.1.1.apk
 ```
 
 값이 위와 다르면 전송 중 손상됐거나 다른 파일이니 다시 받으세요.
@@ -229,6 +229,7 @@ bash tools/build.sh
 
 | 버전 | 내용 |
 |---|---|
+| 2.1.1 | 앱 내 설명 문구 정리 (사용법은 이 문서로) |
 | 2.1 | 검 탭 추가 (강화 확률·데미지·방지권 계산) |
 | 2.0 | 마나템 혼합 계산, 돈 계산기, 아이템 직접 추가 기능 |
 | 1.1 | 보유 강방으로 도달 가능 레벨 역산 |

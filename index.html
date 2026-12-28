@@ -215,7 +215,6 @@ td.m{color:var(--mana)} td.g{color:var(--gold);font-weight:600}
       <div class="field" id="swFromWrap"><label for="swFrom">몇 강부터 쓸지</label><input id="swFrom" type="number" inputmode="numeric" min="1" max="60"></div>
       <div class="field"><label for="swOwn">보유 방지권 (선택)</label><input id="swOwn" type="number" inputmode="numeric" min="0" placeholder="0"></div>
     </div>
-    <p class="hint">방지권을 쓰면 실패해도 단계가 안 내려가. 성공해도 소모되니까 시도할 때마다 1장씩 들어가.</p>
   </div>
 
   <div class="out" id="swOut"></div>
@@ -243,7 +242,6 @@ td.m{color:var(--mana)} td.g{color:var(--gold);font-weight:600}
         <tbody id="tblBody"></tbody>
       </table>
     </div>
-    <p class="hint">70레벨까지는 실제 값, 71부터는 구간마다 약 1.3645배씩 오르는 패턴의 추정치야.</p>
   </div>
 </section>
 
@@ -252,13 +250,13 @@ td.m{color:var(--mana)} td.g{color:var(--gold);font-weight:600}
   <div class="card">
     <h2><span>마나템</span><button class="btn sm" id="addMana">+ 추가</button></h2>
     <div id="manaEdit"></div>
-    <p class="hint">경험치는 30k, 1.25k, 1m, 1b 처럼 줄여 써도 돼. 시세는 그 템 1개의 강방 가격이고, 비워두면 비용 계산에서 빠져.</p>
+    <p class="hint">30k · 1.25m · 1b 처럼 줄여 쓸 수 있어. 시세를 비우면 비용에서 빠져.</p>
   </div>
 
   <div class="card">
     <h2><span>돈템</span><button class="btn sm" id="addMoney">+ 추가</button></h2>
     <div id="moneyEdit"></div>
-    <p class="hint">골드 가치는 그 템 1개가 몇 골드인지, 보정은 실제 거래가가 골드 환산가의 몇 %인지야. 기본 100.</p>
+    <p class="hint">보정 100이면 골드 환산가 그대로.</p>
   </div>
 
   <div class="card">
@@ -269,17 +267,15 @@ td.m{color:var(--mana)} td.g{color:var(--gold);font-weight:600}
       <div class="field"><label for="cfgPr">확률 공비</label><input id="cfgPr" type="number" inputmode="decimal" step="0.001" min="0.01" max="1"></div>
       <div class="field"><label for="cfgMax">최대 강</label><input id="cfgMax" type="number" inputmode="numeric" min="1" max="60"></div>
     </div>
-    <p class="hint">확률은 1강 확률에 공비를 거듭 곱하고 소수 셋째자리를 버려서 구해. 기본값은 네 표와 20구간 전부 일치해.</p>
   </div>
 
   <div class="card">
     <h2>초기화</h2>
-    <p class="hint" style="margin:0 0 10px">아이템 목록과 시세를 기본값으로 되돌려. 입력한 수량도 사라져.</p>
+    <p class="hint" style="margin:0 0 10px">추가한 아이템과 입력값이 모두 사라져.</p>
     <button class="btn" id="resetAll">기본값으로 되돌리기</button>
   </div>
 </section>
 
-<p class="foot">입력값은 이 기기에 저장돼. 인터넷 없이도 동작해.</p>
 </div>
 
 <script>
@@ -461,12 +457,11 @@ function calcMana(){
     html+=`<div class="r"><div class="k">구매 비용</div><div class="v g">${cost>0?fmtKR(cost)+" 강방":"—"}</div></div>`;
 
   html+=`</div>`;
-  if(missing.length) html+=`<div class="note">시세가 비어 있어서 비용에서 빠진 템: ${esc(missing.join(", "))}. 설정 탭에서 강방 시세를 넣으면 합산돼.</div>`;
+  if(missing.length) html+=`<div class="note">시세가 없어 비용에서 빠진 템: ${esc(missing.join(", "))}</div>`;
   out.innerHTML=html;
 
-  $("refHint").textContent=ref
-    ? `부족한 경험치를 ${ref.name} 개수로 바꿔서 보여줘${ref.rate?"" : " (시세가 없어서 강방 환산은 생략)"}.`
-    : "마나템을 먼저 추가해줘.";
+  $("refHint").textContent = !ref ? "마나템을 먼저 추가해줘."
+    : (ref.rate ? "" : "시세가 없어서 강방 환산은 생략돼.");
 }
 
 /* ---------- 돈 탭 ---------- */
@@ -504,7 +499,7 @@ function calcMoney(){
     const g=parseNum(raw);
     $("goldHint").textContent=`${fmtShort(g)}골드 = ${(g/1e6*perM).toFixed(2)}강방`;
   }else{
-    $("goldHint").textContent=`골드 금액을 넣으면 강방으로 바꿔줘. 390k 같은 줄임도 돼.`;
+    $("goldHint").textContent=`390k 처럼 줄여 쓸 수 있어.`;
   }
 }
 
@@ -573,7 +568,7 @@ function calcSword(){
   html+=`</div>`;
 
   if(protFrom===null && tries>1e6)
-    html+=`<div class="note">방지권 없이는 시도 횟수가 터무니없이 커져. 실패할 때마다 한 단계씩 내려가서, 높은 구간은 올라간 만큼 다시 떨어지거든. 위에서 방지권 쓰는 쪽으로 바꿔봐.</div>`;
+    html+=`<div class="note">실패할 때마다 한 단계씩 내려가서, 방지권 없이는 사실상 도달하기 어려워.</div>`;
 
   out.innerHTML=html;
 
